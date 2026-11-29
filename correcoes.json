@@ -605,5 +605,88 @@
       "incerteza": 0.02
     },
     "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022)."
+  },
+  {
+    "aba": "Gabriel Petsolt dos Santos Bertoldo",
+    "experimento": "Experimento 2 — Permeabilidade magnética do ar (bobina e magnetômetro do Phyphox)",
+    "titulo": "Determinação experimental da permeabilidade magnética do ar por meio de um solenoide",
+    "integrantes": [
+      "Gabriel Petsolt dos Santos Bertoldo"
+    ],
+    "nota": 7.0,
+    "criterios": {
+      "Clareza no desenvolvimento": 8.0,
+      "Análise dos dados": 7.0,
+      "Apresentação dos dados": 6.0
+    },
+    "parecer": "A fundamentação teórica é bem escrita, e o aluno teve o mérito de perceber e corrigir um erro de unidade na planilha (incertezas de 5 m em vez de 5 mm). O relatório, porém, não apresenta os dados medidos: não há tabela de corrente e campo, nem gráfico, nem resíduos. O leitor só vê os parâmetros do ajuste. Na correção da incerteza, a do raio foi tomada igual à do diâmetro, e as questões do roteiro não foram respondidas.",
+    "positivos": [
+      "Fundamentação teórica clara e bem encadeada: Biot–Savart, campo no eixo de uma espira, fórmula geral no centro da bobina, limite L ≪ D e fator geométrico G. Equações numeradas.",
+      "Expressão geral da propagação de incertezas (Equação 10), com a simplificação correta para L ≪ D.",
+      "Identificou sozinho o erro da planilha: σD = σR = σL = 5,0000 m, que gerava 2500% de incerteza, e reconheceu nele uma troca de mm por m. É uma atitude crítica muito boa diante de um número absurdo.",
+      "Resultado do ajuste correto e coerente com a geometria: k = (30,83 ± 0,37) μT/A e μ = 1,233×10⁻⁶ T·m/A (−1,86%).",
+      "Verificou numericamente que a fórmula geral coincide com N/D para esta bobina (L/D = 0,0025).",
+      "Estimou com a Equação (2) quanto deslocamento axial explicaria o desvio (cerca de 2,2 cm para 1,8%). A conta está certa."
+    ],
+    "negativos": [
+      "Os dados medidos não aparecem: não há tabela com os pares (I, B), nem gráfico B × I, nem resíduos. Sem isso, o leitor não tem como verificar o ajuste nem a linearidade, que é o centro do experimento.",
+      "Erro na correção da incerteza: se σD = 5 mm, então σR = σD/2 = 2,5 mm, e σR/R = σD/D = 1,25%, não 2,50%. Com o valor certo, σμ/μ = 1,7% e μ = (1,233 ± 0,021)×10⁻⁶ T·m/A.",
+      "A incerteza de 5 mm para o diâmetro não é justificada. Para uma régua milimetrada, o usual é metade da menor divisão (0,5 mm). Informe como o diâmetro foi medido.",
+      "Não há z calculado. “µ₀ plenamente abrangido pela faixa” é uma forma qualitativa de dizer z < 1. Calcule e informe.",
+      "A metodologia diz que o campo de fundo foi zerado no aplicativo e que foi lida a componente axial. Se o fundo foi zerado, o intercepto de −1,67 μT (cerca de 3,4 desvios padrão de zero) precisaria de mais discussão do que “deriva térmica”. Faltam também a leitura de B₀ no fim da série e o desvio padrão das médias em cada patamar.",
+      "As questões (a) a (d) do roteiro não foram respondidas.",
+      "A explicação do desvio pelo deslocamento do sensor (2,2 cm) é apresentada como “explicação física direta”, mas não foi verificada. É uma hipótese possível, não uma conclusão.",
+      "Afirmações fortes demais: “confirmando a validade e a precisão do método” e “sem saturação” não decorrem dos dados apresentados.",
+      "Forma: disciplina indicada como “Eletromagnetismo 1”; rótulos “Table 1” e “Table 2” em inglês (o padrão do LaTeX precisa ser trocado para “Tabela”); uma só referência."
+    ],
+    "valor": {
+      "metodo": "Parâmetros do ajuste informados (k = 30,832 ± 0,370 μT/A) com G = 25,00 m⁻¹. Propagação com σD = 5 mm (valor do próprio aluno) e σR = σD/2, ou seja, σG/G = 1,25%.",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado (corrigido pelo aluno)",
+          "Análise correta"
+        ],
+        [
+          "σk/k",
+          "1,20%",
+          "1,20%"
+        ],
+        [
+          "σR/R (= σD/D)",
+          "2,50%",
+          "1,25%"
+        ],
+        [
+          "σμ/μ",
+          "2,77%",
+          "1,73%"
+        ],
+        [
+          "μar (10⁻⁶ T·m/A)",
+          "1,233 ± 0,034",
+          "1,233 ± 0,021"
+        ],
+        [
+          "Desvio em relação a μ₀",
+          "−1,86%",
+          "−1,86%"
+        ],
+        [
+          "z",
+          "não calculado",
+          "1,1 (compatível)"
+        ]
+      ],
+      "resultado": "μar = (1,233 ± 0,021) × 10⁻⁶ T·m/A — compatível com μ₀ (z ≈ 1,1)",
+      "comentario": "O valor central está certo e é compatível com a referência. A incerteza correta é menor que a apresentada, porque σR é metade de σD. O que mais pesa na nota não é a conta, e sim a ausência da tabela de dados e do gráfico, que impede qualquer verificação independente do resultado."
+    },
+    "medida": {
+      "grandeza": "mu",
+      "valor": 1.233,
+      "incerteza": 0.021,
+      "mesma_serie_de": "Gustavo Poleze"
+    },
+    "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022)."
   }
 ]
