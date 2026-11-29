@@ -1,0 +1,609 @@
+[
+  {
+    "aba": "Ádam Alves Simões",
+    "titulo": "Relatório da verificação experimental da permissividade elétrica do ar com capacitor de placas paralelas",
+    "integrantes": [
+      "Ádam Alves Simões",
+      "Alerrandro Benedito Guimarães",
+      "Davy Nobre Apolinário de Oliveira",
+      "Diogo de Jesus Rodrigues",
+      "Matheus Daré"
+    ],
+    "nota": 9.2,
+    "criterios": {
+      "Clareza no desenvolvimento": 9.5,
+      "Análise dos dados": 9.0,
+      "Apresentação dos dados": 9.0
+    },
+    "parecer": "Relatório muito acima do esperado para a disciplina. O grupo não esconde o desvio de 43%: verifica a escala dos instrumentos, identifica a estrutura sistemática dos resíduos, testa subconjuntos e chega a um diagnóstico fisicamente coerente. O principal ponto a melhorar é a escolha do resultado principal: o grupo usou pontos abaixo de 2 mm, fora da faixa do roteiro, que ele mesmo mostra serem a origem do desvio.",
+    "positivos": [
+      "Linearização C × 1/d com Cp como parâmetro livre, bem justificada na introdução.",
+      "Verificação de escala (C/Cref) antes do ajuste, para descartar erro de unidade. Prática excelente e rara.",
+      "Propagação de incertezas correta, separando a contribuição estatística (3,0%) da do diâmetro (0,39%) e tratando à parte a incerteza de ganho do capacímetro (2,5%).",
+      "Observação correta de que R² alto não garante bom ajuste (s = 34 pF ≫ 0,5 pF de resolução).",
+      "Análise de resíduos e do gráfico C·d × d muito bem feita, identificando a alavancagem dos dois pontos de menor d.",
+      "O grupo reconhece que a escolha de subconjuntos foi feita depois de ver os resíduos e a usa só como diagnóstico: honestidade metodológica.",
+      "Discussão quantitativa e correta sobre a impossibilidade de distinguir ar e vácuo e sobre o efeito de borda (Kirchhoff).",
+      "Todos os números conferem: inclinação, Cp, s, Sxx, R², resíduos, z, ajustes por subconjunto e modelo com δ livre foram recalculados e batem.",
+      "Questões do roteiro respondidas com os dados do próprio grupo e recomendações de melhoria concretas."
+    ],
+    "negativos": [
+      "Resultado principal com pontos fora da faixa do roteiro (d de cerca de 2 a 10 mm). Os pontos de 0,5 mm e 1,6 mm, em que σd representa 10% e 3% da separação, puxam a reta e produzem o desvio de 43%. O próprio grupo mostra isso na seção 5.3. Pelo roteiro, o resultado principal deveria ser o ajuste com d ≥ 2 mm, e os pontos menores só entrariam como discussão. O grupo também recomenda ponderar o ajuste pela incerteza de cada ponto, mas não aplica isso.",
+      "Valor errado no texto: a incerteza de 1/d em d = 10,3 mm é 4,7×10⁻⁴ mm⁻¹, e não 0,005 mm⁻¹ (a porcentagem de 0,5% está certa). Na Tabela 2, a coluna σ1/d aparece como 0,000 e 0,001: use notação científica.",
+      "A afirmação de que C/Cref “aumenta com d” não vale para todos os pontos: a razão cai de 1,46 (0,5 mm) para 1,16 (1,6 mm) e só depois cresce. O valor anômalo em 0,5 mm é mais um indício do problema nesse ponto.",
+      "O efeito de borda é descrito como “crescendo com d”, mas em valor absoluto a correção de Kirchhoff diminui (≈ 9,5 pF → 6,1 pF). O que cresce é a fração relativa (1% → 14%).",
+      "A conclusão diz que o desvio não indica falha do modelo C = εA/d + Cp, mas a seção 5.3 mostra que a borda depende de d e que um parâmetro a mais muda ε em 12%. O modelo com Cp constante também é uma aproximação.",
+      "O critério z < 2 aparece sem referência: cite o GUM/INMETRO ou o roteiro.",
+      "Forma: numeração das equações fora de ordem (6 antes de 5; 11 antes de 10); título e fonte da Figura 3 em páginas diferentes; cabeçalhos de tabela quebrados.",
+      "Referências: o manual citado é do HP-4070L (em turco), não do HP4070D. O CRC está sem edição e sem ano. INMETRO e Nussenzveig estão na lista, mas não são citados no texto."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de C contra 1/d por mínimos quadrados, como no roteiro, só com os pontos da faixa recomendada (d ≥ 2 mm, 8 pontos). Incerteza da inclinação pelo desvio padrão dos resíduos, propagada com a do diâmetro (0,39%).",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado (todos os pontos)",
+          "Pelo roteiro (d ≥ 2 mm)"
+        ],
+        [
+          "Inclinação a (pF·mm)",
+          "647 ± 19",
+          "474,1 ± 7,1"
+        ],
+        [
+          "Cp (pF)",
+          "3,7 ± 13,4",
+          "41,3 ± 1,4"
+        ],
+        [
+          "εar (10⁻¹² F/m)",
+          "12,7 ± 0,4",
+          "9,28 ± 0,14"
+        ],
+        [
+          "Desvio em relação ao ar",
+          "+43,0%",
+          "+4,8%"
+        ],
+        [
+          "z (incerteza estatística)",
+          "9,9",
+          "3,0"
+        ],
+        [
+          "z (com o ganho do capacímetro, 2,5%)",
+          "7,6",
+          "1,6 (compatível)"
+        ]
+      ],
+      "resultado": "εar = (9,28 ± 0,14) × 10⁻¹² F/m (d ≥ 2 mm)",
+      "comentario": "O grupo já tinha esse número na Tabela 5, mas o apresentou como diagnóstico e não como resultado principal. Com os pontos da faixa do roteiro, o desvio cai de 43% para 4,8%. O resultado é compatível com a referência quando se inclui a incerteza de ganho do capacímetro, que o próprio grupo estimou."
+    },
+    "experimento": "Experimento 1 — Permissividade elétrica do ar (capacitor de placas paralelas)",
+    "referencia": "Referência: εar = εr·ε₀ = 1,00059 × 8,8541878188×10⁻¹² = 8,859×10⁻¹² F/m (CODATA 2022).",
+    "medida": {
+      "grandeza": "epsilon",
+      "valor": 9.28,
+      "incerteza": 0.14
+    }
+  },
+  {
+    "aba": "Gustavo Poleze",
+    "experimento": "Experimento 2 — Permeabilidade magnética do ar (bobina e magnetômetro do Phyphox)",
+    "titulo": "Medida da permeabilidade magnética do ar (μar) com solenoide e magnetômetro de smartphone",
+    "integrantes": [
+      "Gustavo Poleze"
+    ],
+    "nota": 8.3,
+    "criterios": {
+      "Clareza no desenvolvimento": 9.0,
+      "Análise dos dados": 8.0,
+      "Apresentação dos dados": 8.0
+    },
+    "parecer": "Relatório bem escrito e organizado, com a fórmula geral do campo no centro da bobina bem apresentada e as questões do roteiro respondidas. O ajuste linear e a propagação de incertezas estão corretos e o resultado é compatível com μ₀. Os descontos vêm principalmente da incerteza adotada para B, que é a resolução do aplicativo e não o desvio padrão das leituras, de grandezas informadas mas não usadas ou não medidas de fato, e de problemas de citação.",
+    "positivos": [
+      "Uso da fórmula geral B = μNI/√(L² + 4R²) no lugar da aproximação de solenoide longo, com discussão correta dos dois limites (L ≫ R e L → 0).",
+      "Subtração do campo de fundo B₀ medido com I = 0, como pede o procedimento, e conferência da volta a B₀ no final da série.",
+      "Ajuste linear e propagação de incertezas corretos: k = (30,83 ± 0,37) μT/A, σG/G = 0,25% e σμ/μ = 1,2%, valores conferidos. O termo dominante (inclinação) foi identificado corretamente.",
+      "Comparação com a referência por desvio relativo e por z, com conclusão correta (z = 1,5 < 2, compatível).",
+      "Questão (c) bem resolvida: a aproximação de solenoide longo seria absurda para uma bobina chata (L/R ≪ 1).",
+      "Questão (d) correta e quantitativa: o campo no centro é um máximo axial, B ∝ 1 − (3/2)(Δx/R)², então deslocamentos de poucos milímetros mudam B em menos de 0,1%.",
+      "Bons cuidados de procedimento: localizar o sensor com um ímã, usar a média temporal do Phyphox, evitar aquecimento por efeito Joule.",
+      "Tabelas claras, com valores ajustados e resíduos."
+    ],
+    "negativos": [
+      "A incerteza de B foi tomada como a resolução do aplicativo (σB = 0,1 μT), mas o Phyphox fornece a média temporal das leituras em cada patamar. A incerteza correta é o desvio padrão da média dessas leituras, que deveria ser registrado para cada corrente. A dispersão dos pontos em torno da reta (cerca de 0,8 μT) mostra que a incerteza real é bem maior que 0,1 μT, e isso não é comentado.",
+      "Também faltou o desvio padrão de B₀. Como ele é subtraído de todas as leituras, a sua incerteza deveria entrar na de B. O próprio relatório recomenda repetir B₀, mas não o fez.",
+      "O intercepto b = (−1,67 ± 0,49) μT difere de zero por cerca de 3,4 desvios padrão. O relatório atribui isso a desalinhamento ou flutuação, sem verificar. Uma leitura de B₀ no fim da série, comparada à do início, permitiria testar a hipótese de flutuação do fundo.",
+      "L = 1,0 mm com σL = 1,0 mm (100% de incerteza) é implausível para 10 espiras e sugere que o comprimento não foi medido de fato. Isso não muda G (L ≪ D), mas tira o sentido do “erro de 39.900%” da questão (c), que depende diretamente de L.",
+      "σI = 0,01 A é informada, mas não é propagada nem discutida.",
+      "Afirmações fortes demais: o resultado não “confirma a validade da lei de Biot–Savart”. A medida usa a lei para obter μ, mas não a testa.",
+      "Não há nenhuma citação no texto, embora a lista tenha seis referências (CODATA, CRC, Phyphox, Vuolo etc.). Pela ABNT, cada fonte precisa ser citada onde é usada.",
+      "Forma: a Figura 1 não tem fonte, as equações não são numeradas e a grafia alterna entre “solenóide” e “solenoide” (a atual é “solenoide”)."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de B = |B| − B₀ contra I por mínimos quadrados (10 pontos), com incerteza da inclinação pelo desvio padrão dos resíduos e propagação com a de G (σG = 0,06 m⁻¹).",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado",
+          "Recálculo"
+        ],
+        [
+          "Inclinação k (μT/A)",
+          "30,83 ± 0,37",
+          "30,832 ± 0,370"
+        ],
+        [
+          "Intercepto b (μT)",
+          "−1,67 ± 0,49",
+          "−1,665 ± 0,493"
+        ],
+        [
+          "R²",
+          "0,9989",
+          "0,9989"
+        ],
+        [
+          "μar (10⁻⁶ T·m/A)",
+          "1,233 ± 0,015",
+          "1,233 ± 0,015"
+        ],
+        [
+          "Desvio em relação a μ₀",
+          "−1,86%",
+          "−1,86%"
+        ],
+        [
+          "z",
+          "1,54",
+          "1,55"
+        ]
+      ],
+      "resultado": "μar = (1,233 ± 0,015) × 10⁻⁶ T·m/A (valor correto)",
+      "comentario": "O aluno chegou ao valor correto para os dados obtidos, e o resultado é compatível com μ₀ (z ≈ 1,5). Com o desvio padrão das leituras em cada patamar e o de B₀ no lugar da resolução do aplicativo, as barras de erro dos pontos ficariam mais realistas e coerentes com a dispersão em torno da reta. A incerteza de μ, que vem dos resíduos do ajuste, não mudaria muito."
+    },
+    "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022).",
+    "medida": {
+      "grandeza": "mu",
+      "valor": 1.233,
+      "incerteza": 0.015
+    }
+  },
+  {
+    "aba": "Emanuel Vailant de Nazareth",
+    "titulo": "Relatório da medição experimental da permissividade elétrica do ar",
+    "integrantes": [
+      "Emanuel Vailant de Nazareth",
+      "Jennifer Pereira da Silva",
+      "Luís Filipe Rodrigues Fernandes",
+      "Pedro Guilherme Mendonça Cavalcante",
+      "Thiago de Andrade Souza"
+    ],
+    "nota": 9.3,
+    "criterios": {
+      "Clareza no desenvolvimento": 9.5,
+      "Análise dos dados": 9.5,
+      "Apresentação dos dados": 9.0
+    },
+    "parecer": "Relatório excelente. O ajuste linear é de ótima qualidade e, mesmo sem tendência nos resíduos, o grupo percebe que um erro de 9,7% com incerteza de 1% indica um erro sistemático. Ele testa três hipóteses uma a uma, com números, e chega a um modelo com correção de borda e deslocamento do zero compatível com a referência, sem abandonar o resultado do método do roteiro. Os descontos vêm de desvios do protocolo e de detalhes de incerteza e de apresentação.",
+    "positivos": [
+      "Ajuste linear de alta qualidade: resíduos entre −3,4 e +1,6 pF, da ordem da resolução, R² = 0,99956. Todos os valores (a, Cp, ε, σε, z) foram recalculados e conferem.",
+      "Percepção correta de que resíduos sem tendência não excluem erro sistemático: um efeito que só muda a inclinação passa despercebido.",
+      "Investigação por hipóteses com teste quantitativo de cada uma: borda (≈ 1,4 ponto percentual), área (exigiria D = 0,267 m) e zero da escala (δ = −0,150 ± 0,035 mm). Todos os números conferem.",
+      "Uso do ponto de d = 0,5 mm, fora de todos os ajustes, como teste independente, com a ressalva correta de que ele é coerente com a hipótese, mas não a confirma sozinho.",
+      "Postura metodológica madura: o modelo de três parâmetros é apresentado como diagnóstico e o resultado principal continua sendo o do método do roteiro.",
+      "Introdução da correção de Kirchhoff com referência adequada (Reichert e Ristivojevic, 2020) e explicação de por que ela não é totalmente absorvida por Cp.",
+      "Questão (a) muito bem ilustrada: ε de um único ponto daria 11,0×10⁻¹² (2 mm) ou 24×10⁻¹² F/m (22 mm).",
+      "Questão (e) respondida com estimativa quantitativa a partir da refratividade ITU-R P.453 (Δεr ≈ 1,7×10⁻⁴), conta verificada.",
+      "Propagação de incertezas clara, mostrando que diâmetro e ajuste pesam igualmente e sugerindo o paquímetro para reduzir a parte geométrica."
+    ],
+    "negativos": [
+      "Desvio do roteiro: a série foi até 22 mm, com passos uniformes de 2 mm. O roteiro pede d de cerca de 2 a 10 mm, com pontos mais densos nas separações pequenas. Cinco pontos ficaram acima de d/R = 0,1 e há só um ponto abaixo de 4 mm, justamente onde o deslocamento do zero mais pesa. O grupo reconhece o desvio, mas ele limitou o diagnóstico.",
+      "Incerteza de d: a resolução do nônio (0,1 mm) foi tomada como σd. O usual é metade da menor divisão, 0,05 mm, ou resolução/√12 para distribuição retangular. Justifique a escolha.",
+      "A leitura de 55 pF com as placas bem afastadas foi descartada, mas é informação útil. Ela é maior que Cp = 32 pF e quase igual ao ponto de 22 mm, o que sugere que as placas não estavam tão afastadas. Registrar d nessa leitura teria dado uma verificação independente de Cp.",
+      "Forma: a Figura 2 aparece antes da Figura 1, há linhas “Fonte” soltas ou duplicadas (Tabela 1 tem duas), as equações não são numeradas e o Sumário não lista as subseções da seção 5 além da 5.1.",
+      "Verifique a formatação dos expoentes no PDF (por exemplo “10 ¹² ... ⁻”): na extração de texto, o sinal negativo aparece deslocado em vários pontos."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de C contra 1/d (método do roteiro) refeito com os dados do grupo, com incerteza da inclinação pelos resíduos e a do diâmetro (0,78%). Os modelos com correção de borda e deslocamento do zero são do próprio grupo; foram apenas conferidos.",
+      "tabela": [
+        [
+          "Análise",
+          "Relatado pelo grupo",
+          "Recálculo"
+        ],
+        [
+          "Linear (roteiro): εar (10⁻¹² F/m)",
+          "9,72 ± 0,10",
+          "9,716 ± 0,102"
+        ],
+        [
+          "Linear (roteiro): desvio e z",
+          "+9,7%; z = 8,4",
+          "+9,7%; z = 8,4"
+        ],
+        [
+          "Linear, só d/R < 0,1: εar (10⁻¹² F/m)",
+          "9,76 (+10,2%)",
+          "9,76 (+10,2%)"
+        ],
+        [
+          "Modelo do grupo com borda e δ: δ (mm)",
+          "−0,150 ± 0,035",
+          "−0,150 ± 0,035"
+        ],
+        [
+          "Modelo do grupo com borda e δ: εar (10⁻¹² F/m)",
+          "8,84 ± 0,19",
+          "8,84 ± 0,19"
+        ]
+      ],
+      "resultado": "εar = (9,72 ± 0,10) × 10⁻¹² F/m pelo método do roteiro (valor correto)",
+      "comentario": "O grupo chegou ao valor correto para os dados obtidos: os cálculos do ajuste, da propagação e do z estão certos. O desvio de 9,7% vem da medida, e não da análise. A hipótese do grupo de um deslocamento no zero da escala de d é coerente com os dados e pode ser verificada na bancada com as placas encostadas. Na faixa recomendada pelo roteiro (2 a 10 mm), com mais pontos nas separações pequenas, esse efeito ficaria mais evidente."
+    },
+    "experimento": "Experimento 1 — Permissividade elétrica do ar (capacitor de placas paralelas)",
+    "referencia": "Referência: εar = εr·ε₀ = 1,00059 × 8,8541878188×10⁻¹² = 8,859×10⁻¹² F/m (CODATA 2022).",
+    "medida": {
+      "grandeza": "epsilon",
+      "valor": 9.72,
+      "incerteza": 0.102
+    }
+  },
+  {
+    "aba": "Isaque Mattos Chagas",
+    "experimento": "Experimento 2 — Permeabilidade magnética do ar (bobina e magnetômetro do Phyphox)",
+    "titulo": "Determinação da permeabilidade magnética do ar (μ₀) com solenoide e magnetômetro do Phyphox",
+    "integrantes": [
+      "Isaque Mattos Chagas",
+      "Lara Liz Silva Leite",
+      "Larissa Ferraz Sodré de Mendonça",
+      "Luiza Loiola Margoto",
+      "Vitor Baptista Croce"
+    ],
+    "nota": 8.7,
+    "criterios": {
+      "Clareza no desenvolvimento": 9.0,
+      "Análise dos dados": 8.5,
+      "Apresentação dos dados": 8.5
+    },
+    "parecer": "Bom relatório. O tratamento dos dados está correto e o grupo encara de frente um resultado 36% abaixo da referência: calcula z, conclui corretamente que o erro é sistemático e testa as causas possíveis com números. A análise vale mais do que um resultado “bonito”. Os descontos vêm principalmente da coleta: uma única leitura por ponto e uma única leitura de B₀, quando o roteiro pede repetições, além de correntes bem abaixo do recomendado.",
+    "positivos": [
+      "Ajuste linear e propagação de incertezas corretos e conferidos: k = (20,11 ± 0,21) μT/A, b = (0,14 ± 0,11) μT, σG/G = 1,25%, σμ/μ = 1,6% e μ = (0,804 ± 0,013)×10⁻⁶ T·m/A.",
+      "Incerteza do campo corrigido combinando as duas leituras: σB = √(0,5² + 0,5²) ≈ 0,71 μT. Raciocínio correto para uma diferença de leituras.",
+      "Comparação do desvio padrão dos resíduos (0,22 μT) com a incerteza adotada (0,71 μT), concluindo que ela é conservadora.",
+      "Conclusão honesta e correta: z ≈ 35 indica erro sistemático, e não flutuação aleatória.",
+      "Teste quantitativo das causas: deslocamento axial (seriam necessários cerca de 12 cm), número de espiras (cerca de 6) e diâmetro (cerca de 62 cm), todos descartados com números. Contas verificadas.",
+      "Boa observação de que um intercepto compatível com zero não garante um bom alinhamento quando o campo da bobina é menor que o residual.",
+      "Questões (b), (c) e (d) muito bem respondidas, com comparação entre a fórmula geral, a do solenoide longo e a da bobina chata, e os efeitos axial e radial calculados (0,37% e 0,19% para 1 cm).",
+      "O próprio grupo reconhece as diferenças em relação ao roteiro (uma só leitura de B₀, correntes baixas) e propõe melhorias concretas."
+    ],
+    "negativos": [
+      "Uma única leitura de |B| por ponto e uma única leitura de B₀. O roteiro pede três leituras de B₀ no início e uma conferência ao final. Sem repetições, não há média nem desvio padrão: a incerteza de cada ponto ficou só na resolução do aparelho, e não foi possível verificar se B₀ variou durante a série (o que, num laboratório com interferência de cabos, é uma fonte real de erro).",
+      "Corrente máxima de 0,94 A, contra cerca de 2 A sugeridos no roteiro. Com isso, o campo da bobina (no máximo 19 μT) ficou abaixo do residual (41 μT), e os primeiros pontos (1 a 2 μT) ficaram na ordem da resolução. O grupo reconhece o problema.",
+      "Leituras registradas com resolução de 1 μT (valores inteiros). Verifiquem se o Phyphox não exibia casas decimais: arredondar na anotação joga fora informação.",
+      "O Resumo não traz nenhum resultado numérico (μ, desvio, z). Pela ABNT, o resumo deve apresentar os resultados e as conclusões principais.",
+      "Inconsistências de texto: o objetivo fala em “espira circular” e os materiais em “solenoide curto”; o título chama a grandeza medida de μ₀, que é a do vácuo. Na Introdução, os dois casos-limite aparecem embaralhados (“para L R … para L ≫ → 0”), e os símbolos ≪ e ≫ também estão deslocados nas questões (b) e (c). Confiram no arquivo final.",
+      "σD = 0,5 cm para o diâmetro é grande para uma régua milimetrada e não é justificado. Como a geometria acabou dominando a incerteza (1,25%), essa escolha pesa no resultado. Informem o instrumento usado de fato (régua ou paquímetro).",
+      "Os critérios de compatibilidade (z ≤ 2 e z > 3) e o desvio “típico” de 5% a 10% aparecem sem referência.",
+      "As referências não são citadas no texto, e a documentação do Phyphox está sem data de acesso."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de B = |B| − B₀ contra I por mínimos quadrados (12 pontos), com incerteza da inclinação pelo desvio padrão dos resíduos e propagação com a da geometria (σG/G = 1,25%), refeito com os dados do grupo.",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado",
+          "Recálculo"
+        ],
+        [
+          "Inclinação k (μT/A)",
+          "20,11 ± 0,21",
+          "20,105 ± 0,206"
+        ],
+        [
+          "Intercepto b (μT)",
+          "0,14 ± 0,11",
+          "0,142 ± 0,108"
+        ],
+        [
+          "R²",
+          "0,9990",
+          "0,9990"
+        ],
+        [
+          "G (m⁻¹)",
+          "24,99",
+          "24,99"
+        ],
+        [
+          "μ (10⁻⁶ T·m/A)",
+          "0,804 ± 0,013",
+          "0,804 ± 0,013"
+        ],
+        [
+          "Desvio em relação a μ₀",
+          "−36,0%",
+          "−36,0%"
+        ],
+        [
+          "z",
+          "34,8",
+          "34,8"
+        ]
+      ],
+      "resultado": "μar = (0,804 ± 0,013) × 10⁻⁶ T·m/A (valor correto para os dados obtidos)",
+      "comentario": "O grupo chegou ao valor correto para os dados obtidos: ajuste, propagação e z estão certos. O desvio de 36% vem da medida, e não da análise, e o grupo o identificou corretamente como sistemático. Para chegar mais perto de μ₀, a correção está na coleta, e não nas contas: repetir as leituras de B₀ (início e fim), fazer várias leituras por ponto e usar correntes de até cerca de 2 A, como pede o roteiro."
+    },
+    "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022).",
+    "medida": {
+      "grandeza": "mu",
+      "valor": 0.804,
+      "incerteza": 0.013
+    }
+  },
+  {
+    "aba": "Alice Lirio Botaci",
+    "experimento": "Experimento 1 — Permissividade elétrica do ar (capacitor de placas paralelas)",
+    "titulo": "Relatório da determinação experimental da permissividade elétrica do ar",
+    "integrantes": [
+      "Alice Lirio Botaci",
+      "Jeissiany Regonini Schineider",
+      "Maria Paula Leandro Ribeiro",
+      "Rosa Maria Carvalho Araujo"
+    ],
+    "nota": 9.0,
+    "criterios": {
+      "Clareza no desenvolvimento": 9.5,
+      "Análise dos dados": 9.0,
+      "Apresentação dos dados": 8.5
+    },
+    "parecer": "Relatório de alto nível. Os dados tinham um problema sério: a série foi feita entre 0,10 e 2,75 mm, quase toda abaixo da faixa do roteiro, e o ajuste com todos os pontos dava ε 66% abaixo da referência. O grupo tratou isso com critérios explícitos e justificados: exclusão física das menores separações, critério de Chauvenet aplicado uma única vez e teste de sensibilidade à escolha dos pontos. O resultado final é compatível com a referência. Os descontos vêm da coleta fora do roteiro, da falta de registro das incertezas instrumentais, de uma estimativa otimista da incerteza ligada à seleção e da ausência de Resumo.",
+    "positivos": [
+      "Todos os ajustes da Tabela 1 foram recalculados e conferem: 12 pontos (155 pF·mm), 11 (280), 10 (436), 9 pontos adotados (462,5 ± 10,4 pF·mm; Cp = 50,7 ± 9,3 pF; R² = 0,9965) e 8 pontos (445). ε = (8,99 ± 0,21)×10⁻¹² F/m, z = 0,62.",
+      "Argumento físico excelente para rejeitar o ajuste com todos os pontos: um Cp = 296 pF é impossível, porque supera a menor capacitância medida (215 pF).",
+      "Uso correto do critério de Chauvenet (limite 1,96 para n = 10), aplicado uma única vez e só depois de remover o desvio sistemático. O grupo explica por que aplicá-lo antes rejeitaria o ponto errado.",
+      "Estimativa de ε ponto a ponto, com Cp do ajuste (Tabela 2 e Gráfico 4), como verificação de consistência dos pontos usados.",
+      "Intervalo de 95% pela distribuição t de Student (7 graus de liberdade) como critério mais conservador, e correlação entre a e Cp informada.",
+      "Questões do roteiro respondidas com números: um único ponto daria +7,5% a +30%; a borda (Kirchhoff) vale de 7,7 a 9,6 pF e afeta a inclinação em cerca de 0,3%; a umidade muda εr em cerca de 10⁻⁴; seria preciso 0,03% de incerteza para distinguir ar e vácuo.",
+      "Teste de deslocamento do zero (δ ≈ −0,02 mm), mostrando que a escala estava bem zerada e que o desvio nas menores separações vem da planicidade e do paralelismo das placas.",
+      "O grupo reconhece as limitações (faixa de d, falta de repetições e de incertezas instrumentais) e faz recomendações concretas, entre elas voltar à faixa de 2 a 10 mm.",
+      "Figuras bem identificadas, com fonte, esquema da montagem e circuito equivalente."
+    ],
+    "negativos": [
+      "Coleta fora do roteiro: separações de 0,10 a 2,75 mm, quando o roteiro pede cerca de 2 a 10 mm. Só 4 dos 12 pontos estão na faixa recomendada, e a série se concentrou justamente onde a montagem é menos confiável. Grande parte do trabalho de seleção de pontos só foi necessária por causa disso.",
+      "As incertezas instrumentais de d (nônio) e de C (1 pF) “não foram registradas”, mas são conhecidas: bastava metade da menor divisão de cada instrumento. Sem elas, não há como comparar a dispersão do ajuste (15 pF) com a incerteza esperada de cada leitura.",
+      "Sem repetição de leituras em nenhuma posição, e por isso sem média nem desvio padrão por ponto. O ponto de 0,75 mm, rejeitado, poderia ter sido simplesmente remedido.",
+      "A incerteza associada à escolha dos pontos (±0,26×10⁻¹², metade da variação entre 8,46 e 8,99) considera só três conjuntos. O Gráfico 5 do próprio grupo mostra que, com d ≥ 1,25 mm, ε chega a 9,9×10⁻¹² F/m. Descartar esses conjuntos por cobrirem um intervalo estreito é razoável, mas a tendência indica que a dependência da seleção é maior do que a estimada.",
+      "Duas etapas de exclusão (física e Chauvenet) em 12 pontos tiram 25% dos dados. Os critérios estão bem explicados, mas o resultado final depende deles, e isso deveria aparecer com mais destaque na conclusão.",
+      "Falta o Resumo, obrigatório pela ABNT.",
+      "O Gráfico 1, com eixo horizontal logarítmico, faz a reta parecer curva e dificulta a leitura. Seria melhor usar escala linear, com um detalhe ampliado para os pontos de menor 1/d.",
+      "No .docx, as equações e os símbolos não aparecem no texto extraído. Confiram se estão corretamente inseridos no arquivo final."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de C contra 1/d (método do roteiro) refeito com os 9 pontos adotados pelo grupo, com incerteza da inclinação pelos resíduos e a do diâmetro (0,39%). Somou-se em quadratura a incerteza de seleção estimada pelo próprio grupo (±0,26×10⁻¹² F/m). Para comparação, também o ajuste só com os pontos da faixa do roteiro (d ≥ 2 mm).",
+      "tabela": [
+        [
+          "Ajuste",
+          "Relatado",
+          "Recálculo"
+        ],
+        [
+          "Todos (12 pontos): εar (10⁻¹² F/m)",
+          "3,02 ± 0,36",
+          "3,02 ± 0,37"
+        ],
+        [
+          "Adotado (9 pontos): a (pF·mm)",
+          "462,5 ± 10,4",
+          "462,5 ± 10,4"
+        ],
+        [
+          "Adotado (9 pontos): εar (10⁻¹² F/m)",
+          "8,99 ± 0,21; z = 0,62",
+          "8,99 ± 0,21; z = 0,62"
+        ],
+        [
+          "Adotado + incerteza de seleção",
+          "8,99 ± 0,33; z = 0,40",
+          "8,99 ± 0,33; z = 0,40"
+        ],
+        [
+          "Só faixa do roteiro (d ≥ 2 mm, 4 pontos)",
+          "—",
+          "9,56 ± 0,80 (+7,9%; z = 0,9)"
+        ]
+      ],
+      "resultado": "εar = (8,99 ± 0,33) × 10⁻¹² F/m (valor correto para os dados obtidos)",
+      "comentario": "O grupo chegou ao valor correto para os dados obtidos, e o resultado é compatível com a referência. Os únicos 4 pontos dentro da faixa do roteiro também dão um valor compatível, mas com incerteza de 8%, o que mostra o custo de ter medido fora dela. Na faixa de 2 a 10 mm, com repetições, não seria necessária nenhuma das exclusões."
+    },
+    "referencia": "Referência: εar = εr·ε₀ = 1,00059 × 8,8541878188×10⁻¹² = 8,859×10⁻¹² F/m (CODATA 2022).",
+    "medida": {
+      "grandeza": "epsilon",
+      "valor": 8.99,
+      "incerteza": 0.33
+    }
+  },
+  {
+    "aba": "Davi Gabriel Ferreira",
+    "experimento": "Experimento 2 — Permeabilidade magnética do ar (bobina e magnetômetro do Phyphox)",
+    "titulo": "Determinação experimental da permeabilidade magnética do ar com solenoide e magnetômetro do Phyphox",
+    "integrantes": [
+      "Davi Gabriel Ferreira",
+      "Desilmara Neves",
+      "Gabriel Costa Noronha",
+      "Gabrielly de Jesus Lima",
+      "Luiz Henrique Siqueira Rosa"
+    ],
+    "nota": 7.8,
+    "criterios": {
+      "Clareza no desenvolvimento": 8.5,
+      "Análise dos dados": 7.0,
+      "Apresentação dos dados": 8.0
+    },
+    "parecer": "Relatório bem estruturado, com fundamentação teórica completa e as questões do roteiro respondidas. O ajuste linear está correto, mas há um erro na propagação da incerteza geométrica: a incerteza do raio foi tomada igual à do diâmetro. Isso dobra a incerteza de G e leva a z = 2,7, quando o correto é z ≈ 5, um resultado claramente incompatível. Além disso, a conclusão atribui o desvio de −12,6% ao posicionamento do sensor sem verificar se a hipótese é numericamente possível.",
+    "positivos": [
+      "Ajuste linear correto e conferido: k = (56,29 ± 0,78) μT/A, b = (−2,07 ± 1,39) μT, R² = 0,9983 e μ = 1,098×10⁻⁶ T·m/A (−12,65%).",
+      "Fundamentação teórica completa: lei de Biot–Savart, fórmula geral do campo no centro, os dois casos-limite e o efeito do desalinhamento com o campo residual (lei dos cossenos).",
+      "Bons cuidados de procedimento: localizar o chip com um ímã, usar a média temporal do Phyphox para B₀ e para cada patamar, e verificar a volta a B₀ ao final da série.",
+      "Faixa de corrente ampla (até 3 A), com o campo da bobina bem acima do residual. Isso reduz a sensibilidade ao alinhamento.",
+      "Análise de quanto cada termo pesa na incerteza (inclinação contra geometria) em porcentagem da variância. A ideia é ótima, embora os números estejam afetados pelo erro em σR.",
+      "Questão (c) bem resolvida: a aproximação de solenoide longo daria μ ≈ 5,6×10⁻⁹ T·m/A, totalmente inadequada para uma bobina chata.",
+      "Tabelas organizadas, com valores ajustados e resíduos; sumário com subseções."
+    ],
+    "negativos": [
+      "Erro na propagação: com σD = 0,005 m, a incerteza do raio é σR = σD/2 = 0,0025 m, e não 0,005 m (Tabela 1). Com o valor errado, σS sai 0,010 m em vez de 0,005 m e σG/G sai 5,1% em vez de 2,6%. Por isso a incerteza de μ foi superestimada (5,3% em vez de 2,9%) e o z ficou 2,7 em vez de cerca de 5,0.",
+      "Por causa disso, a conclusão sobre compatibilidade ficou ambígua (“acima de 2, mas dentro de 3”). Com a incerteza correta, o resultado é incompatível com μ₀, e o erro sistemático de −12,6% precisa ser explicado.",
+      "A explicação do desvio não foi verificada com números. Pela própria fórmula do grupo, B(z) = B(0)·(1 + z²/R²)^(−3/2), reduzir o campo em 12,6% exige deslocar o sensor cerca de 3 cm do plano da bobina, muito mais que a espessura de um celular. Além disso, a afirmação de que o tamanho finito do sensor “explica diretamente” o desvio é incorreta: o chip tem dimensões milimétricas, e numa bobina de raio 9,75 cm o efeito é desprezível.",
+      "As incertezas de 5 mm para D e L não são justificadas. Para régua e paquímetro, são grandes demais, e são elas que dominam o resultado. L = (0,0010 ± 0,0050) m, com incerteza cinco vezes maior que o valor, indica que o comprimento não foi realmente medido.",
+      "O Phyphox fornece a média temporal em cada patamar, mas os desvios padrão dessas médias (e o de B₀) não foram registrados nem usados. A dispersão em torno da reta (cerca de 2,5 μT) não é comparada com nenhuma incerteza de B.",
+      "Os resíduos não são aleatórios: positivos nas pontas (+2,1, +2,7 … +1,6, +3,7) e negativos no meio. Esse padrão merecia comentário, porque R² alto sozinho não garante um bom ajuste.",
+      "Texto com jargão excessivo e afirmações fortes demais (“validando o modelo”, “curvatura hiperbólica”, “seis ordens de grandeza”), que não acrescentam informação e às vezes não se sustentam.",
+      "Forma: “Fonte: Autor próprio” na Tabela 2; as referências (Halliday, Nussenzveig, Vuolo, roteiro) não são citadas no texto. Na versão em .docx, as equações e os símbolos não aparecem no texto extraído. Confiram se estão inseridos corretamente e se o PDF final os exibe."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de B = |B| − B₀ contra I por mínimos quadrados (11 pontos), com incerteza da inclinação pelos resíduos. Propagação para G com σD = σL = 0,005 m, os valores do próprio grupo, mas com σR = σD/2.",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado",
+          "Análise correta"
+        ],
+        [
+          "Inclinação k (μT/A)",
+          "56,288 ± 0,783",
+          "56,288 ± 0,783"
+        ],
+        [
+          "σR (m)",
+          "0,0050",
+          "0,0025"
+        ],
+        [
+          "G (m⁻¹)",
+          "51,28 ± 2,63",
+          "51,28 ± 1,31"
+        ],
+        [
+          "σG/G",
+          "5,1%",
+          "2,6%"
+        ],
+        [
+          "μar (10⁻⁶ T·m/A)",
+          "1,098 ± 0,058",
+          "1,098 ± 0,032"
+        ],
+        [
+          "Desvio em relação a μ₀",
+          "−12,65%",
+          "−12,65%"
+        ],
+        [
+          "z",
+          "2,73",
+          "5,0 (incompatível)"
+        ]
+      ],
+      "resultado": "μar = (1,098 ± 0,032) × 10⁻⁶ T·m/A — 12,6% abaixo de μ₀, z ≈ 5,0 (incompatível)",
+      "comentario": "O valor central está certo, mas a incerteza correta é 0,032×10⁻⁶ T·m/A, e não 0,058×10⁻⁶. Com ela, o resultado é incompatível com μ₀ e indica um erro sistemático, que o posicionamento do sensor não explica (seria preciso um deslocamento de cerca de 3 cm). Ainda com a geometria corrigida, ela é o termo dominante (cerca de 77% da variância). Medir D com o paquímetro em várias direções e tirar a média e o desvio padrão reduziria bastante essa parcela."
+    },
+    "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022).",
+    "medida": {
+      "grandeza": "mu",
+      "valor": 1.098,
+      "incerteza": 0.032
+    }
+  },
+  {
+    "aba": "Bernardo Silva Bernardo",
+    "experimento": "Experimento 2 — Permeabilidade magnética do ar (bobina e magnetômetro do Phyphox)",
+    "titulo": "Relatório de medida de permeabilidade magnética do ar (μ)",
+    "integrantes": [
+      "Bernardo Silva Bernardo",
+      "Mariana Monteiro Barreto Camargo",
+      "Rafael Pinto Guaris",
+      "Roberta Rossi Moreira",
+      "Vanderson Alonso Leite Filho"
+    ],
+    "nota": 6.7,
+    "criterios": {
+      "Clareza no desenvolvimento": 7.0,
+      "Análise dos dados": 6.5,
+      "Apresentação dos dados": 6.5
+    },
+    "parecer": "Os dados são bons: o ajuste linear é limpo (R² = 0,997, resíduos de no máximo cerca de 1 μT) e o resultado é próximo de μ₀. O relatório, porém, está incompleto. As questões do roteiro não foram respondidas, as incertezas da geometria e o valor de σμ não aparecem, há uma inconsistência entre diâmetro e comprimento da bobina e a velocidade da luz foi calculada com o ε₀ tabelado, não com uma medida. A conclusão de que “não houve efeito sistemático relevante” não foi verificada.",
+    "positivos": [
+      "Ajuste linear de boa qualidade: k ≈ 29,9 μT/A, b = (0,67 ± 0,33) μT, R² = 0,9975 e resíduos de no máximo cerca de 1 μT.",
+      "Procedimento do roteiro seguido nos pontos principais: localizar o sensor com um ímã, usar a média do Phyphox em cada patamar e conferir a volta a B₀ no final.",
+      "Uso da fórmula geral B = μNI/√(L² + 4R²), que vale para qualquer razão L/R.",
+      "Resultado próximo da referência (cerca de +0,5% a +0,9%) e afirmação correta de que o experimento não distingue ar e vácuo.",
+      "Muitos pontos (13), com passos pequenos de corrente.",
+      "Tabela de dados com valores ajustados e resíduos."
+    ],
+    "negativos": [
+      "As questões (a) a (d) do roteiro não foram respondidas: significado do intercepto, termo dominante na incerteza, solenoide longo contra fórmula geral e efeito do tamanho e da posição do sensor.",
+      "Diâmetro e comprimento parecem trocados: D = 4,0 cm e L = 42,15 cm descrevem um solenoide longo e fino, mas a bobina de 10 espiras usada pelos outros grupos tem cerca de 40 cm de diâmetro e é chata. Como S = √(L² + D²) é simétrico em L e D, o valor de G não muda, mas a descrição física muda. A conclusão fala em “lei de Ampère para o solenoide”, o regime oposto ao da bobina real. Confiram as medidas.",
+      "As incertezas σD, σL, σS e σG estão em branco na Tabela 1, e σμ não aparece no texto. Não é possível saber como foi feita a propagação. Pelo c informado (±0,77%), só a incerteza da inclinação foi considerada.",
+      "O procedimento diz que foram feitas três leituras de B₀, mas a tabela mostra uma só (“Leituras com I = 0: 1”). Também falta o desvio padrão de B₀ e das médias em cada patamar: σB = 0,1 μT é a resolução do aplicativo, e não a incerteza da medida.",
+      "B₀ = 241 μT é cerca de dez vezes o campo terrestre e mais de seis vezes o maior campo da bobina (37,5 μT). Isso deveria ser discutido: com um fundo tão grande, a subtração |B| − B₀ fica muito sensível a qualquer variação do fundo durante a série.",
+      "“Não houve efeito sistemático relevante” e “o valor teórico está contido na incerteza” são afirmações sem z calculado e sem σμ explícito.",
+      "A velocidade da luz foi calculada com o ε₀ da tabela, e não com um ε medido. Assim, c não traz informação nova: o erro de 0,42% é exatamente metade do erro de μ (c ∝ μ^(−1/2)). Para testar a relação de Maxwell, é preciso combinar dois valores medidos (veja a aba “Velocidade da luz”).",
+      "Refazendo o ajuste com os valores de I da Tabela 2, obtém-se k = 29,84 μT/A, e não 29,93 μT/A. A diferença é menor que σk e provavelmente vem do arredondamento de I na tabela. Apresentem as correntes com a mesma precisão usada no ajuste.",
+      "Forma: o campo “Orientador” está em branco, há uma só referência e nenhuma citação no texto. No .docx, os valores e símbolos do Resumo e da seção 5 não aparecem no texto extraído; confiram o arquivo final. Gráfico e tabelas não têm fonte."
+    ],
+    "valor": {
+      "metodo": "Ajuste linear de B = |B| − B₀ contra I (13 pontos da Tabela 2), com incerteza da inclinação pelos resíduos. Para a geometria, como as incertezas não foram informadas, adotou-se σD = σL = 1 mm (régua), que contribui com só 0,24%. O valor de G = 23,62 m⁻¹ é o do grupo.",
+      "tabela": [
+        [
+          "Grandeza",
+          "Relatado",
+          "Recálculo (dados da Tabela 2)"
+        ],
+        [
+          "Inclinação k (μT/A)",
+          "29,933 ± 0,455",
+          "29,84 ± 0,46"
+        ],
+        [
+          "Intercepto b (μT)",
+          "0,671 ± 0,331",
+          "0,72 ± 0,34"
+        ],
+        [
+          "G (m⁻¹)",
+          "23,62 (sem σ)",
+          "23,62 ± 0,06"
+        ],
+        [
+          "μar (10⁻⁶ T·m/A)",
+          "1,267 (sem σ)",
+          "1,263 ± 0,020"
+        ],
+        [
+          "Desvio em relação a μ₀",
+          "+0,85%",
+          "+0,53%"
+        ],
+        [
+          "z",
+          "não calculado",
+          "0,3 (compatível)"
+        ],
+        [
+          "c com ε₀ tabelado (10⁸ m/s)",
+          "2,985 ± 0,023",
+          "2,990 ± 0,023"
+        ]
+      ],
+      "resultado": "μar = (1,263 ± 0,020) × 10⁻⁶ T·m/A — compatível com μ₀ (z ≈ 0,3)",
+      "comentario": "O resultado é bom e compatível com a referência. A pequena diferença em relação ao valor do grupo vem do arredondamento das correntes na tabela. O que falta no relatório não é a conta, mas a incerteza explícita, a verificação da geometria (D e L) e as respostas às questões do roteiro."
+    },
+    "medida": {
+      "grandeza": "mu",
+      "valor": 1.263,
+      "incerteza": 0.02
+    },
+    "referencia": "Referência: μar = μr·μ₀ = 1,00000037 × 1,25663706127×10⁻⁶ T·m/A (CODATA 2022)."
+  }
+]
