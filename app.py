@@ -4,8 +4,13 @@ Experimentos: permissividade elétrica (capacitor) e permeabilidade magnética (
 Executar:  streamlit run app.py
 Os dados de cada relatório estão em correcoes.json (uma entrada por grupo, alternando ε e μ).
 """
+import csv
+import io
 import json
+from datetime import datetime, timezone
 from pathlib import Path
+
+import requests
 
 import altair as alt
 import numpy as np
@@ -13,6 +18,70 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Correção dos relatórios — FG3", page_icon="⚡", layout="wide")
+
+
+# ---------------------------------------------------------------------------
+# Login por matrícula
+# A lista de alunos fica nos Secrets do Streamlit (alunos_csv: "matricula,nome" por linha).
+# Cada login é enviado para uma planilha do Google via Apps Script (log_url).
+# Sem alunos_csv nos Secrets (ex.: execução local), o app abre sem login.
+# ---------------------------------------------------------------------------
+def _segredo(chave):
+    try:
+        return st.secrets.get(chave)
+    except Exception:
+        return None
+
+
+def _so_digitos(x: str) -> str:
+    return "".join(ch for ch in str(x) if ch.isalnum()).upper()
+
+
+@st.cache_data
+def carregar_alunos(texto: str) -> dict:
+    alunos = {}
+    for linha in csv.reader(io.StringIO(texto.strip())):
+        if len(linha) < 2 or not linha[0].strip() or linha[0].strip().lower().startswith("matr"):
+            continue
+        alunos[_so_digitos(linha[0])] = linha[1].strip()
+    return alunos
+
+
+def registrar(matricula: str, nome: str, evento: str = "login") -> None:
+    url = _segredo("log_url")
+    if not url:
+        return
+    try:
+        requests.post(url, json={"matricula": matricula, "nome": nome, "evento": evento,
+                                 "utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}, timeout=5)
+    except Exception:
+        pass  # o registro nunca pode impedir o aluno de ler a correção
+
+
+ALUNOS_CSV = _segredo("alunos_csv")
+if ALUNOS_CSV:
+    alunos = carregar_alunos(ALUNOS_CSV)
+    if "usuario" not in st.session_state:
+        st.title("Correção dos relatórios — Física Geral III")
+        st.caption("Medida de ε e μ do ar · Prof. Dr. Célio Marques · IFES Campus Vitória")
+        with st.form("login"):
+            mat = st.text_input("Número de matrícula", placeholder="Digite sua matrícula")
+            ok = st.form_submit_button("Entrar")
+        if ok:
+            m = _so_digitos(mat)
+            if m in alunos:
+                st.session_state["usuario"] = (m, alunos[m])
+                registrar(m, alunos[m])
+                st.rerun()
+            else:
+                st.error("Matrícula não encontrada. Confira o número ou fale com o professor.")
+        st.stop()
+    m, nome = st.session_state["usuario"]
+    with st.sidebar:
+        st.markdown(f"**Conectado como:** {nome}")
+        if st.button("Sair"):
+            del st.session_state["usuario"]
+            st.rerun()
 
 DADOS = Path(__file__).with_name("correcoes.json")
 grupos = json.loads(DADOS.read_text(encoding="utf-8"))
@@ -131,7 +200,8 @@ with abas[-1]:
 
     linhas, est = [], {}
     for q in ("epsilon", "mu"):
-        sel = [g for g in grupos if g.get("medida", {}).get("grandeza") == q]
+        sel = [g for g in grupos if g.get("medida", {}).get("grandeza") == q
+               and not g["medida"].get("mesma_serie_de")]
         v = np.array([g["medida"]["valor"] for g in sel])
         sg = np.array([g["medida"]["incerteza"] for g in sel])
         est[q] = estatisticas(v, sg) | dict(v=v, s=sg, nomes=[g["aba"] for g in sel])
@@ -140,6 +210,8 @@ with abas[-1]:
             linhas.append({"Grandeza": REF[q]["simb"], "Grupo (1º integrante)": g["aba"], "valor": x, "σ": sx,
                            "unidade": REF[q]["unid"], "z": z})
     df = pd.DataFrame(linhas)
+    if any(g.get("medida", {}).get("mesma_serie_de") for g in grupos):
+        st.caption("Relatórios feitos a partir da mesma série de medidas entram uma única vez nas médias.")
 
     st.markdown("#### 1. Resultados de cada grupo")
     show = df.copy()
